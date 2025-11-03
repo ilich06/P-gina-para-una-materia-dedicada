@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estructura de Datos — Plan de Estudios</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <!--
+    ANÁLISIS SEMÁNTICO (resumen):
+    - <header> aloja el encabezado global del sitio (branding + navegación).
+    - <nav> contiene la navegación principal del sitio (enlaces a secciones internas).
+    - <main> delimita el contenido único y principal de esta one-page (mejora accesibilidad).
+    - <section> agrupa bloques temáticos: portada/datos, unidades/temas y multimedia.
+    - <article> encapsula piezas de contenido que pueden leerse de forma independiente
+      (p.ej., el propósito de aprendizaje); podría sindicarse sin perder sentido.
+    - <aside> aporta información relacionada pero no esencial (ficha “Información Rápida”).
+    - <figure> + <figcaption> contextualizan los recursos multimedia (imágenes y video).
+    - <footer> cierra el documento con créditos y vigencia.
+
+    Requisitos MULTIMEDIA:
+    - 2 imágenes + 1 video con controles habilitados.
+    - <figcaption> describe cada recurso; todas las <img> incluyen atributo alt.
+  -->
+</head>
+<script src="menu.js" defer></script>
+
+<body>
+  <!--
+    <header>: Encabezado persistente (sticky) con identidad del sitio y navegación global.
+    Usar <header> a nivel de página ayuda a lectores de pantalla a reconocer la cabecera.
+  -->
+  <header class="site-header">
+    <div class="container header-bar">
+      <!--
+        Branding: el título corto “E.D.” funciona como ancla al inicio.
+        Se usa <h1> por ser el título principal visible del sitio.
+      -->
+      <h1 class="logo"><a href="#inicio">E.D.</a></h1>
+
+      <!--
+        <nav>: navegación principal (global). Los enlaces van a secciones internas (#anclas).
+        aria-label describe la región de navegación para tecnologías asistivas.
+      -->
+      <nav aria-label="Navegación principal">
+        <ul class="nav">
+          <li><a href="#proposito">Propósito</a></li>
+          <li><a href="#unidades">Unidades/Temas</a></li>
+          <li><a href="#multimedia">Video</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    <main>: un único <main> por documento. Agrupa el contenido central
+    de la one-page y excluye encabezado/pie; mejora el salto rápido por landmarks.
+  -->
+  <main class="container">
+
+<div class="fab-wrap" aria-live="polite">
+  <button class="fab" aria-expanded="false" aria-controls="mobileMenu">
+
+    <svg class="ic ic-menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="ic ic-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="sr-only">Abrir menú</span>
+  </button>
+
+  <div id="mobileMenu" class="menu-popover dropup" role="menu" hidden>
+    <ul class="menu-list">
+      <li><a href="#proposito" role="menuitem"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Propósito</span></a></li>
+      <li><a href="#unidades"  role="menuitem"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Unidades/Temas</span></a></li>
+      <li><a href="#multimedia" role="menuitem"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="menu-backdrop" hidden></div>
+
+    <!--
+      <section>: bloque temático con información general de la asignatura
+      (nombre, programa educativo y ficha breve).
+    -->
+    <section id="inicio" class="section anchor">
+      <!--
+        <h2>: título principal de la sección; mantiene jerarquía semántica
+        (h1 en header, h2 en secciones, h3 en artículos).
+      -->
+      <h2 class="title-xl">ESTRUCTURA DE DATOS</h2>
+      <p class="lead">
+        Programa Educativo: LICENCIATURA EN INGENIERÍA EN TECNOLOGÍAS DE LA INFORMACIÓN E INNOVACIÓN DIGITAL
+      </p>
+
+      <div class="grid grid--2">
+        <!--
+          <article>: contenido autocontenido que podría compartirse de forma independiente
+          (p.ej., como ficha del “Propósito de aprendizaje”).
+        -->
+        <article id="proposito" class="card">
+          <h3 class="section-title">Propósito de Aprendizaje</h3>
+          <p>
+            Que el estudiante <strong>modele, implemente y analice</strong> estructuras de datos
+            para resolver problemas de software. Al finalizar, seleccionará la estructura y el
+            algoritmo adecuados con base en su <em>complejidad temporal y espacial</em>, justificará
+            el diseño elegido y construirá soluciones modulares empleando TDA, recursión y buenas prácticas.
+          </p>
+          <div class="mini-meta">
+            <span><b>Asignatura:</b> Estructura de Datos</span>
+            <span><b>Cuatrimestre sugerido:</b> 4</span>
+          </div>
+        </article>
+
+        <!--
+          <aside>: información complementaria relacionada con la sección,
+          no indispensable para comprender el tema principal (datos rápidos).
+        -->
+        <aside class="card card--soft">
+          <h3 class="aside-title">Información Importante</h3>
+          <ul class="list">
+            <li><b>Cuatrimestre:</b> 4</li>
+            <li><b>Créditos:</b> 6</li>
+            <li><b>Horas totales:</b> 90</li>
+            <li><b>Requisitos:</b> Programación Estructurada / POO básica y C++</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!--
+        <figure> agrupa el recurso y su descripción; <figcaption> contextualiza.
+        Las imágenes tienen alt descriptivo. La clase .img--contain evita recortes
+        en diagramas (object-fit: contain) y mantiene proporción 16:9.
+      -->
+      <div class="grid grid--2 media-grid">
+        <figure class="card">
+          <img class="img--contain" src="img/arbolbinario.png" alt="Esquema de árbol binario con nodos y niveles" />
+          <figcaption class="caption">Árbol binario de búsqueda (BST): jerarquías y recorridos.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img class="img--contain" src="img/grafoponderado.png" alt="Grafo dirigido con aristas ponderadas" />
+          <figcaption class="caption">Grafos: representación (listas/matriz) y recorridos BFS/DFS.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!--
+      <section> para el temario. Cada unidad se presenta como bloque
+      sin “recuadro” (estilo editorial): título + propósito + lista de temas.
+    -->
+    <section id="unidades" class="section anchor">
+      <h2 class="section-title section-title--lined">Unidades y Temas de Aprendizaje</h2>
+
+      <!--
+        .unit-card: estilo sin caja. El “marcador circular + subrayado degradado”
+        se genera por CSS con ::before/::after en .unit-title.
+      -->
+      <article class="unit-card">
+        <h3 class="unit-title">I. Fundamentos y Complejidad <span class="unit-hours">(12 h)</span></h3>
+        <p class="unit-purpose">Propósito: Comprender TDA, recursión y análisis de complejidad.</p>
+        <ul class="list list--bullets">
+          <li>Tipos de Datos Abstractos y encapsulamiento</li>
+          <li>Recursión: caso base/recursivo, traza</li>
+          <li>Notación O, Ω, Θ; mejor/promedio/peor caso</li>
+          <li>Tiempo vs. espacio; costo amortizado (idea)</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">II. Estructuras Lineales <span class="unit-hours">(12 h)</span></h3>
+        <p class="unit-purpose">Propósito: Diseñar y manipular secuencias contiguas.</p>
+        <ul class="list list--bullets">
+          <li>Arreglos estáticos vs. dinámicos (redimensionamiento)</li>
+          <li>Matrices y recorridos</li>
+          <li>Registros/structs y composición</li>
+          <li>Cadenas: búsqueda, concatenación, patrones simples</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">III. Pilas y Colas <span class="unit-hours">(12 h)</span></h3>
+        <p class="unit-purpose">Propósito: Implementar ADTs LIFO/FIFO y aplicaciones.</p>
+        <ul class="list list--bullets">
+          <li>Pilas: push, pop, peek; deshacer; expresiones</li>
+          <li>Colas: enqueue, dequeue; cola circular</li>
+          <li>Cola de prioridad (concepto y usos)</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">IV. Listas Enlazadas <span class="unit-hours">(12 h)</span></h3>
+        <p class="unit-purpose">Propósito: Administrar colecciones no contiguas.</p>
+        <ul class="list list--bullets">
+          <li>Simple: nodos, inserción/eliminación</li>
+          <li>Doble y circular: ventajas y costos</li>
+          <li>Iteradores; comparación con arreglos</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">V. Árboles y Montículos <span class="unit-hours">(14 h)</span></h3>
+        <p class="unit-purpose">Propósito: Modelar jerarquías y priorización.</p>
+        <ul class="list list--bullets">
+          <li>Árboles generales vs. binarios; profundidad/altura</li>
+          <li>Recorridos: pre/in/postorden y por niveles</li>
+          <li>BST: operaciones y balanceo (AVL/Red-Black, visión)</li>
+          <li>Heaps (min/max) y colas de prioridad</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">VI. Grafos <span class="unit-hours">(12 h)</span></h3>
+        <p class="unit-purpose">Propósito: Representar relaciones y conectividad.</p>
+        <ul class="list list--bullets">
+          <li>Listas vs. matriz de adyacencia</li>
+          <li>Dirigidos/No dirigidos, ponderados</li>
+          <li>BFS y DFS; detección de ciclos</li>
+          <li>Caminos mínimos (Dijkstra) y MST (Kruskal/Prim)</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">VII. Tablas Hash <span class="unit-hours">(10 h)</span></h3>
+        <p class="unit-purpose">Propósito: Acceso promedio O(1) mediante hashing.</p>
+        <ul class="list list--bullets">
+          <li>Funciones hash, rango y factor de carga</li>
+          <li>Colisiones: encadenamiento y abierto</li>
+          <li>Linear/quadratic probing, doble hash; rehashing</li>
+          <li>Aplicaciones: sets, mapas, contadores</li>
+        </ul>
+      </article>
+
+      <article class="unit-card">
+        <h3 class="unit-title">VIII. Búsqueda y Ordenamiento <span class="unit-hours">(8 h)</span></h3>
+        <p class="unit-purpose">Propósito: Comparar estrategias de búsqueda y sorting.</p>
+        <ul class="list list--bullets">
+          <li>Búsqueda lineal y binaria</li>
+          <li>Burbuja, inserción, selección</li>
+          <li>Mergesort, quicksort, heapsort</li>
+          <li>Estabilidad, in-place, complejidad comparada</li>
+        </ul>
+      </article>
+    </section>
+
+
+    <!--
+      <section> separada para contenidos audiovisuales.
+      <video controls> habilita reproducción accesible y cumple la consigna.
+    -->
+    <section id="multimedia" class="section anchor">
+      <h2 class="section-title section-title--lined">Video Introductorio</h2>
+      <figure class="card">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Df-sgxGzyTg?si=V5uFIw5opS1frPIB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption class="caption">Video para empezar la materia.</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+
+  <!--
+    <footer> contiene créditos y vigencia del programa. Cierra el documento.
+  -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 • Programa de Asignatura: Estructura de Datos</p>
+      <p class="muted">Elaboró: Ilich Benitez • Vigente: A partir de Septiembre del 2023</p>
+    </div>
+  </footer>
+
+ <script src="js/menu.js"></script>
+</body>
+</html>
